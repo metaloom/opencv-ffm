@@ -63,11 +63,13 @@ class Video4jApiTest {
     @Test
     @Order(4)
     void testVideoCaptureSetGet() {
-        // Even without an opened source, set/get should not crash
+        // Even without an opened source, set/get should not crash.
+        // OpenCV 4 returned 0.0 for unset properties; OpenCV 5 returns -1.0.
+        // The contract we care about here is "does not throw".
         try (VideoCapture cap = new VideoCapture()) {
-            // These will return 0 since nothing is opened, but should not throw
             double val = cap.get(Videoio.CAP_PROP_FRAME_WIDTH);
-            assertEquals(0.0, val);
+            assertTrue(val <= 0.0,
+                "Expected non-positive value (0.0 on OpenCV 4, -1.0 on OpenCV 5) but was: " + val);
         }
     }
 

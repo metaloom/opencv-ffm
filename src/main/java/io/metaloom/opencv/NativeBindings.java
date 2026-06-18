@@ -541,19 +541,10 @@ public final class NativeBindings {
 
     // ========================================================================
     // CascadeClassifier (objdetect module)
+    // ------------------------------------------------------------------------
+    // REMOVED in OpenCV 5.x. Haar/LBP CascadeClassifier was dropped from
+    // upstream. DNN-based detectors (e.g. cv::FaceDetectorYN) are the
+    // recommended replacement. The Java wrapper class is retained as a
+    // throwing stub for binary compatibility.
     // ========================================================================
-    public static final MethodHandle CASCADE_CREATE = downcall("opencv_cascade_create",
-            FunctionDescriptor.of(PTR));
-
-    public static final MethodHandle CASCADE_DELETE = downcall("opencv_cascade_delete",
-            FunctionDescriptor.ofVoid(PTR));
-
-    public static final MethodHandle CASCADE_LOAD = downcall("opencv_cascade_load",
-            FunctionDescriptor.of(JAVA_INT, PTR, PTR));
-
-    public static final MethodHandle CASCADE_DETECT = downcall("opencv_cascade_detect",
-            FunctionDescriptor.of(JAVA_INT, PTR, PTR, PTR, JAVA_INT));
-
-    public static final MethodHandle CASCADE_DETECT_PARAMS = downcall("opencv_cascade_detect_params",
-            FunctionDescriptor.of(JAVA_INT, PTR, PTR, JAVA_DOUBLE, JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT, PTR, JAVA_INT));
 }

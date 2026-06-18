@@ -11,9 +11,9 @@ if(DEFINED ENV{OpenCV_DIR} AND NOT OpenCV_DIR)
 endif()
 
 if(OpenCV_DIR)
-    find_package(OpenCV REQUIRED COMPONENTS core imgproc video videoio objdetect PATHS ${OpenCV_DIR} NO_DEFAULT_PATH)
+    find_package(OpenCV REQUIRED COMPONENTS core imgproc video videoio objdetect geometry features PATHS ${OpenCV_DIR} NO_DEFAULT_PATH)
 else()
-    find_package(OpenCV REQUIRED COMPONENTS core imgproc video videoio objdetect)
+    find_package(OpenCV REQUIRED COMPONENTS core imgproc video videoio objdetect geometry features)
 endif()
 
 message(STATUS "OpenCV version: ${OpenCV_VERSION}")

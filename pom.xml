@@ -6,11 +6,11 @@
 
     <groupId>io.metaloom.opencv</groupId>
     <artifactId>opencv-ffm</artifactId>
-    <version>4.10.0-SNAPSHOT</version>
+    <version>5.0.0-SNAPSHOT</version>
     <packaging>jar</packaging>
 
     <name>OpenCV FFM Bindings</name>
-    <description>OpenCV 4.10.0 Java bindings using the Foreign Function and Memory API</description>
+    <description>OpenCV 5.x Java bindings using the Foreign Function and Memory API</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -44,7 +44,7 @@
                 <configuration>
                     <argLine>--enable-native-access=ALL-UNNAMED</argLine>
                     <environmentVariables>
-                        <LD_LIBRARY_PATH>${project.basedir}/native/build:${env.LD_LIBRARY_PATH}</LD_LIBRARY_PATH>
+                        <LD_LIBRARY_PATH>${project.basedir}/native/build:${project.basedir}/../opencv/build/lib:${env.LD_LIBRARY_PATH}</LD_LIBRARY_PATH>
                     </environmentVariables>
                 </configuration>
             </plugin>

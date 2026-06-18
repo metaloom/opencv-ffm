@@ -3,15 +3,22 @@ package io.metaloom.opencv.core;
 public class CvType {
 
     // Depth constants
-    public static final int CV_8U  = 0;
-    public static final int CV_8S  = 1;
-    public static final int CV_16U = 2;
-    public static final int CV_16S = 3;
-    public static final int CV_32S = 4;
-    public static final int CV_32F = 5;
-    public static final int CV_64F = 6;
-    public static final int CV_16F = 7;
-    public static final int CV_USRTYPE1 = 7;
+    // NOTE: OpenCV 5 expanded the depth range from 8 (3 bits) to 32 (5 bits) via CV_CN_SHIFT=5.
+    // The new depths (CV_16BF, CV_Bool, CV_64U, CV_64S, CV_32U) are not yet exposed through
+    // this binding; add them when the shim grows usage.
+    public static final int CV_8U   = 0;
+    public static final int CV_8S   = 1;
+    public static final int CV_16U  = 2;
+    public static final int CV_16S  = 3;
+    public static final int CV_32S  = 4;
+    public static final int CV_32F  = 5;
+    public static final int CV_64F  = 6;
+    public static final int CV_16F  = 7;
+    public static final int CV_16BF = 8;
+    public static final int CV_Bool = 9;
+    public static final int CV_64U  = 10;
+    public static final int CV_64S  = 11;
+    public static final int CV_32U  = 12;
 
     // Predefined types
     public static final int CV_8UC1  = CV_8UC(1);
@@ -43,8 +50,11 @@ public class CvType {
     public static final int CV_64FC3 = CV_64FC(3);
     public static final int CV_64FC4 = CV_64FC(4);
 
-    private static final int CV_CN_MAX = 512;
-    private static final int CV_CN_SHIFT = 3;
+    // OpenCV 5: CV_CN_SHIFT bumped from 3 to 5 and CV_CN_MAX lowered from 512 to 128
+    // (5 bits for depth, 7 bits for channels-1). Keep these in sync with
+    // opencv2/core/hal/interface.h.
+    private static final int CV_CN_MAX = 128;
+    private static final int CV_CN_SHIFT = 5;
     private static final int CV_DEPTH_MAX = (1 << CV_CN_SHIFT);
 
     public static int makeType(int depth, int channels) {
@@ -113,7 +123,12 @@ public class CvType {
             case CV_32F -> "CV_32F";
             case CV_64F -> "CV_64F";
             case CV_16F -> "CV_16F";
-            default -> "CV_USRTYPE1";
+            case CV_16BF -> "CV_16BF";
+            case CV_Bool -> "CV_Bool";
+            case CV_64U -> "CV_64U";
+            case CV_64S -> "CV_64S";
+            case CV_32U -> "CV_32U";
+            default -> "CV_USRTYPE";
         };
         if (ch == 1) {
             return depthStr + "C1";

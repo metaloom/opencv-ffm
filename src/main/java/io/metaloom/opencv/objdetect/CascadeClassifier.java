@@ -1,110 +1,49 @@
 package io.metaloom.opencv.objdetect;
 
-import java.lang.foreign.Arena;
-import java.lang.foreign.MemorySegment;
-import java.lang.foreign.ValueLayout;
-import java.util.ArrayList;
 import java.util.List;
 
-import io.metaloom.opencv.NativeBindings;
 import io.metaloom.opencv.core.Mat;
 import io.metaloom.opencv.core.Rect;
 
 /**
- * FFM-based wrapper for cv::CascadeClassifier.
+ * Stub for {@code cv::CascadeClassifier}.
+ * <p>
+ * <strong>OpenCV 5.x removed the Haar/LBP {@code CascadeClassifier} from the
+ * upstream API.</strong> DNN-based detectors (e.g. {@code cv::FaceDetectorYN})
+ * are the recommended replacement. This class is retained as a binary-compatible
+ * stub so downstream code continues to compile; every operation now throws
+ * {@link UnsupportedOperationException}.
+ * <p>
+ * For face detection, migrate to one of:
+ * <ul>
+ *   <li>An InspireFace / dlib / InsightFace facedetect module (already supported in video4j).</li>
+ *   <li>A DNN-based face detector loaded through {@code cv::FaceDetectorYN}
+ *       once that surface is added to opencv-ffm.</li>
+ * </ul>
  */
 public class CascadeClassifier {
 
-    private static final int MAX_DETECTIONS = 1024;
-
-    private MemorySegment handle;
+    private static final String MESSAGE = "cv::CascadeClassifier was removed in OpenCV 5.x. "
+            + "Use a DNN-based detector (e.g. FaceDetectorYN) or an alternative face detector backend.";
 
     public CascadeClassifier() {
-        try {
-            handle = (MemorySegment) NativeBindings.CASCADE_CREATE.invoke();
-        } catch (Throwable e) {
-            throw new RuntimeException("Failed to create CascadeClassifier", e);
-        }
+        throw new UnsupportedOperationException(MESSAGE);
     }
 
-    /**
-     * Load a classifier from a file.
-     *
-     * @param path path to the XML cascade file
-     * @return true if loaded successfully
-     */
     public boolean load(String path) {
-        try (Arena arena = Arena.ofConfined()) {
-            MemorySegment pathSeg = arena.allocateFrom(path);
-            int result = (int) NativeBindings.CASCADE_LOAD.invoke(handle, pathSeg);
-            return result != 0;
-        } catch (Throwable e) {
-            throw new RuntimeException("Failed to load cascade: " + path, e);
-        }
+        throw new UnsupportedOperationException(MESSAGE);
     }
 
-    /**
-     * Detect objects with default parameters.
-     *
-     * @param mat input image
-     * @return list of detected rectangles
-     */
     public List<Rect> detectMultiScale(Mat mat) {
-        try (Arena arena = Arena.ofConfined()) {
-            MemorySegment outRects = arena.allocate(ValueLayout.JAVA_INT, (long) MAX_DETECTIONS * 4);
-            int count = (int) NativeBindings.CASCADE_DETECT.invoke(
-                    handle, mat.nativePtr(), outRects, MAX_DETECTIONS);
-            return parseRects(outRects, count);
-        } catch (Throwable e) {
-            throw new RuntimeException("detectMultiScale failed", e);
-        }
+        throw new UnsupportedOperationException(MESSAGE);
     }
 
-    /**
-     * Detect objects with custom parameters.
-     *
-     * @param mat          input image
-     * @param scaleFactor  parameter specifying how much the image size is reduced
-     * @param minNeighbors parameter specifying how many neighbors each candidate rectangle should have
-     * @param flags        deprecated, use 0 or CASCADE_SCALE_IMAGE (4)
-     * @param minSize      minimum possible object size
-     * @return list of detected rectangles
-     */
     public List<Rect> detectMultiScale(Mat mat, double scaleFactor, int minNeighbors, int flags,
             int minSizeWidth, int minSizeHeight) {
-        try (Arena arena = Arena.ofConfined()) {
-            MemorySegment outRects = arena.allocate(ValueLayout.JAVA_INT, (long) MAX_DETECTIONS * 4);
-            int count = (int) NativeBindings.CASCADE_DETECT_PARAMS.invoke(
-                    handle, mat.nativePtr(),
-                    scaleFactor, minNeighbors, flags,
-                    minSizeWidth, minSizeHeight,
-                    outRects, MAX_DETECTIONS);
-            return parseRects(outRects, count);
-        } catch (Throwable e) {
-            throw new RuntimeException("detectMultiScale failed", e);
-        }
-    }
-
-    private List<Rect> parseRects(MemorySegment outRects, int count) {
-        List<Rect> result = new ArrayList<>(count);
-        for (int i = 0; i < count; i++) {
-            int x = outRects.getAtIndex(ValueLayout.JAVA_INT, i * 4L);
-            int y = outRects.getAtIndex(ValueLayout.JAVA_INT, i * 4L + 1);
-            int w = outRects.getAtIndex(ValueLayout.JAVA_INT, i * 4L + 2);
-            int h = outRects.getAtIndex(ValueLayout.JAVA_INT, i * 4L + 3);
-            result.add(new Rect(x, y, w, h));
-        }
-        return result;
+        throw new UnsupportedOperationException(MESSAGE);
     }
 
     public void release() {
-        if (handle != null) {
-            try {
-                NativeBindings.CASCADE_DELETE.invoke(handle);
-            } catch (Throwable e) {
-                // ignore
-            }
-            handle = null;
-        }
+        // no-op
     }
 }
