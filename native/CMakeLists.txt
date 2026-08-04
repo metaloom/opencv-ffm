@@ -20,6 +20,14 @@ message(STATUS "OpenCV version: ${OpenCV_VERSION}")
 message(STATUS "OpenCV include dirs: ${OpenCV_INCLUDE_DIRS}")
 message(STATUS "OpenCV libs: ${OpenCV_LIBS}")
 
+# Do not bake the OpenCV build tree of whichever machine compiled this into the library. The .so
+# ships inside the jar, so an rpath pointing at a source checkout is meaningless everywhere except
+# that one machine -- and on that machine it is actively harmful, because DT_RUNPATH is searched
+# before the ld.so cache: a stale local OpenCV build shadows the maintained system one of the same
+# version. Seen as libopencv_ffm.so failing to load with "libavcodec.so.61: cannot open shared
+# object file" after a system FFmpeg bump, while the system OpenCV 4.10 was current and fine.
+set(CMAKE_SKIP_BUILD_RPATH TRUE)
+
 add_library(opencv_ffm SHARED opencv_ffm.cpp)
 
 target_include_directories(opencv_ffm PRIVATE ${OpenCV_INCLUDE_DIRS})
